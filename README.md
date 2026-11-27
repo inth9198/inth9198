@@ -52,7 +52,7 @@ LLM 결과는 실물 문서로 만든 정답지에 대 보고 숫자로 확인�
 
 | 분야 | 스택 |
 |---|---|
-| **AI · LLM** | ![Dify](https://img.shields.io/badge/Dify_Workflow·Plugin-1C64F2?style=flat-square) ![vLLM](https://img.shields.io/badge/vLLM-30A2FF?style=flat-square&logo=vllm&logoColor=white) ![Qwen](https://img.shields.io/badge/Qwen3.5-615CED?style=flat-square) ![Vision LLM](https://img.shields.io/badge/Vision_LLM_OCR-0F766E?style=flat-square) ![RAG](https://img.shields.io/badge/RAG_BM25·RRF·Reranker-7C3AED?style=flat-square) ![Claude Code](https://img.shields.io/badge/Claude_Code-D97757?style=flat-square&logo=anthropic&logoColor=white) |
+| **AI · LLM** | ![Dify](https://img.shields.io/badge/Dify_Workflow·Plugin-1C64F2?style=flat-square) ![On-prem LLM](https://img.shields.io/badge/On--prem_LLM-615CED?style=flat-square) ![Vision LLM](https://img.shields.io/badge/Vision_LLM_OCR-0F766E?style=flat-square) ![RAG](https://img.shields.io/badge/RAG_BM25·RRF·Reranker-7C3AED?style=flat-square) ![Claude Code](https://img.shields.io/badge/Claude_Code-D97757?style=flat-square&logo=anthropic&logoColor=white) |
 | **Backend** | ![Java](https://img.shields.io/badge/Java_21-007396?style=flat-square&logo=openjdk&logoColor=white) ![Spring Boot](https://img.shields.io/badge/Spring_Boot_3.5-6DB33F?style=flat-square&logo=springboot&logoColor=white) ![WebFlux](https://img.shields.io/badge/WebFlux-6DB33F?style=flat-square&logo=spring&logoColor=white) ![MyBatis](https://img.shields.io/badge/MyBatis-B91C1C?style=flat-square) ![PostgreSQL](https://img.shields.io/badge/PostgreSQL_17-4169E1?style=flat-square&logo=postgresql&logoColor=white) ![Flyway](https://img.shields.io/badge/Flyway-CC0200?style=flat-square&logo=flyway&logoColor=white) ![MinIO](https://img.shields.io/badge/MinIO-C72E49?style=flat-square&logo=minio&logoColor=white) ![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white) |
 | **Frontend** | ![React](https://img.shields.io/badge/React_18-20232A?style=flat-square&logo=react&logoColor=61DAFB) ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white) ![Vite](https://img.shields.io/badge/Vite-646CFF?style=flat-square&logo=vite&logoColor=white) ![TanStack Query](https://img.shields.io/badge/TanStack_Query-FF4154?style=flat-square&logo=reactquery&logoColor=white) ![Zustand](https://img.shields.io/badge/Zustand-443E38?style=flat-square) ![Storybook](https://img.shields.io/badge/Storybook-FF4785?style=flat-square&logo=storybook&logoColor=white) ![Playwright](https://img.shields.io/badge/Playwright_E2E-2EAD33?style=flat-square) |
 | **Infra · Ops** | ![AWS](https://img.shields.io/badge/AWS-232F3E?style=flat-square&logo=amazonwebservices&logoColor=white) ![Docker](https://img.shields.io/badge/Docker_Compose-2496ED?style=flat-square&logo=docker&logoColor=white) ![Nginx](https://img.shields.io/badge/Nginx-009639?style=flat-square&logo=nginx&logoColor=white) ![Gitea](https://img.shields.io/badge/Gitea_Actions-609926?style=flat-square&logo=gitea&logoColor=white) ![Vault](https://img.shields.io/badge/Vault_Transit-FFEC6E?style=flat-square&logo=vault&logoColor=black) ![OpenTelemetry](https://img.shields.io/badge/OpenTelemetry-425CC7?style=flat-square&logo=opentelemetry&logoColor=white) ![Prometheus](https://img.shields.io/badge/Prometheus-E6522C?style=flat-square&logo=prometheus&logoColor=white) ![OpenSearch](https://img.shields.io/badge/OpenSearch-005EB8?style=flat-square&logo=opensearch&logoColor=white) ![k6](https://img.shields.io/badge/k6-7D64FF?style=flat-square&logo=k6&logoColor=white) ![Patroni](https://img.shields.io/badge/Patroni·etcd-334155?style=flat-square) |
@@ -69,11 +69,11 @@ flowchart LR
   MAIL["메일 · 스캔 · 법원 문서"] --> INBOX["접수함<br/>판독 → 분류 → 사람 확정"]
   USER["업무 담당자"] --> SEC["AI 업무비서<br/>진행정의 · HITL 카드"]
   GW["수집 게이트웨이 · API 중계<br/>뉴스 · 공시 · 실거래가"] --> SEC
-  INBOX --> DIFY["Dify Workflow · Chatflow<br/>+ Plugin (vlm-reader 등)"]
+  INBOX --> DIFY["Dify Workflow · Chatflow<br/>+ 자체 개발 Plugin"]
   SEC --> DIFY
-  DIFY --> LLM["vLLM · Qwen3.5<br/>폐쇄망 양자화 서빙"]
+  DIFY --> LLM["사내 LLM<br/>폐쇄망 양자화 서빙"]
   INBOX --> STORE["문서 저장소<br/>MinIO · PostgreSQL"]
-  SEC --> ERP["ERP · 그룹웨어 결재<br/>사내 연계(EAI)"]
+  SEC --> ERP["ERP · 전자결재<br/>사내 연계 시스템 경유"]
 ```
 
 ```mermaid
@@ -120,7 +120,7 @@ flowchart LR
 - 양자화 모델은 전사는 하지만 "필요한 줄만 골라 전사"는 못 한다는 것을 실측으로 확인 → 배포처별 판독 경로 분리 (클라우드는 공통 판독 도구, 폐쇄망은 자체 판독)
 - 표 전사를 HTML에서 한 줄 파이프 구분으로 바꿔 예상 처리시간 16.2초 → 9.9초 (−39%), 정확도 96\~98%
 
-### 05. Dify 판독 플러그인 vlm-reader: 300초 대기를 120초 마감으로
+### 05. Dify 판독 플러그인: 300초 대기를 120초 마감으로
 
 <sub>Dify Plugin (Python) · 타임아웃·재시도 설계 · 고장 주입 시험</sub>
 
@@ -133,7 +133,7 @@ flowchart LR
 <sub>Reactor Netty · 커넥션 풀 · 장애 분석</sub>
 
 - **증상** 여러 파일이 한 묶음으로 들어오면 첫 파일의 판독 호출만 실패
-- **원인** 사내 연계 중계(EAI) 구간이 끊은 유휴 연결을 기본 커넥션 풀이 다시 꺼내 씀. 로그와 Dify 실행 기록이 없는 구간을 좁혀 가며 확정
+- **원인** 사내 연계 시스템 구간이 끊은 유휴 연결을 기본 커넥션 풀이 다시 꺼내 씀. 로그와 Dify 실행 기록이 없는 구간을 좁혀 가며 확정
 - **조치** 업무 포털·게이트웨이의 기본 풀 사용처를 유휴 연결 축출 풀로 일괄 교체
 - **결과** 60초 무응답 → 15초 축출, 같은 실물 묶음 4건 정상 판독
 
@@ -226,7 +226,7 @@ flowchart LR
 <br/>
 
 - 포털 프로젝트 초기 구성, CRA → Vite 전환, 모노레포 통합
-- 설정(config) 기반 화면 렌더러 page-engine 설계·도입 → 87개 페이지 중 86개가 같은 엔진으로 동작 (이후 확장은 팀 공동)
+- 설정(config) 기반 화면 렌더러 설계·도입 → 87개 페이지 중 86개가 같은 엔진으로 동작 (이후 확장은 팀 공동)
 - 디자인 토큰·공통 컴포넌트·Storybook 디자인시스템, 백엔드 없이 띄우는 미리보기 모드와 스크린샷 검증 도구
 - 망 주소를 빌드 시점 주입에서 실행 시점 주입으로 바꿔 이미지 하나로 망별 배포, 번들 속 망 주소 0건
 - 메뉴·화면 정의를 JSON 정본으로 옮겨 기동 시 DB와 동기화 (report/apply 모드, CI lint)
