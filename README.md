@@ -6,10 +6,6 @@
 
 <br/><br/>
 
-<a href="https://velog.io/@inth19198/posts"><img src="https://img.shields.io/badge/velog-20C997?style=flat-square&logo=velog&logoColor=white" alt="velog" /></a>
-<a href="https://blog.naver.com/inth2474"><img src="https://img.shields.io/badge/Naver_Blog-03C75A?style=flat-square&logo=naver&logoColor=white" alt="Naver Blog" /></a>
-<a href="https://www.notion.so/171722de241544698e075f5fe42d06ce"><img src="https://img.shields.io/badge/CS_Notes-000000?style=flat-square&logo=notion&logoColor=white" alt="CS Notes" /></a>
-<a href="https://solved.ac/inth9198/"><img src="https://img.shields.io/badge/solved.ac-inth9198-17CE3A?style=flat-square" alt="solved.ac" /></a>
 
 </div>
 
