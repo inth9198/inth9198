@@ -381,15 +381,7 @@ LLM 결과는 실물 문서로 만든 정답지에 대 보고 숫자로 확인�
 
 <br/>
 
-## 공부 기록
 
-- 데브옵스·리눅스 · [dev-ops-study](https://github.com/inth9198/dev-ops-study)
-- 프론트엔드 (Webpack, Babel, ESLint, Docker, React Query) · [Notion](https://rigorous-tibia-973.notion.site/f70fb898b13d482db2729b51b11a9234?pvs=4)
-- UX 스터디 · [Notion](https://www.notion.so/UX-a8800e77ae0745dab052eda00818e10a)
-- CS 노트 · [Notion 1](https://www.notion.so/171722de241544698e075f5fe42d06ce) · [Notion 2](https://www.notion.so/b7a400f79ff84743ae8254472646e7e6)
-- 블로그 · [velog](https://velog.io/@inth19198/posts) · [네이버 블로그](https://blog.naver.com/inth2474)
-
-[![Solved.ac Profile](http://mazassumnida.wtf/api/v2/generate_badge?boj=inth9198)](https://solved.ac/inth9198/)
 
 <details>
 <summary><b>UX 스터디 기록 · 인사평가 (티맥스 클라우드, 2024)</b></summary>
