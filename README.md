@@ -64,26 +64,7 @@ LLM 결과는 실물 문서로 만든 정답지에 대 보고 숫자로 확인�
 자산신탁 업무를 AI로 바꾸는 사내 플랫폼입니다. 업무 포털, LLM 워크플로, 문서 접수·저장, 외부 데이터 수집으로 이뤄져 있고 AWS 개발 환경과 폐쇄망 개발·운영망에 같은 코드로 배포합니다.
 업무 포털·문서 저장소·뉴스 수집·외부 API 중계·STT 회의록 5개 저장소의 초기 구성을 맡았고, 문서 접수·업무 오케스트레이션·문서양식 모듈을 담당합니다.
 
-```mermaid
-flowchart LR
-  MAIL["메일 · 스캔 · 법원 문서"] --> INBOX["접수함<br/>판독 → 분류 → 사람 확정"]
-  USER["업무 담당자"] --> SEC["AI 업무비서<br/>진행정의 · HITL 카드"]
-  GW["수집 게이트웨이 · API 중계<br/>뉴스 · 공시 · 실거래가"] --> SEC
-  INBOX --> DIFY["Dify Workflow · Chatflow<br/>+ 자체 개발 Plugin"]
-  SEC --> DIFY
-  DIFY --> LLM["사내 LLM<br/>폐쇄망 양자화 서빙"]
-  INBOX --> STORE["문서 저장소<br/>MinIO · PostgreSQL"]
-  SEC --> ERP["ERP · 전자결재<br/>사내 연계 시스템 경유"]
-```
 
-```mermaid
-flowchart LR
-  CI["AWS 개발 환경<br/>Gitea Actions · Nexus · SonarQube"] -->|blue/green · 헬스 실패 시 롤백| AWS["AWS 배포"]
-  CI -->|이미지 번들 · git bundle 단방향 미러| DEVNET["내부 개발망<br/>내부 CI"]
-  DEVNET -->|형상관리| PROD["내부 운영망<br/>배포 후처리 스크립트"]
-```
-
-<br/>
 
 ### 01. 비전 LLM 판독에서 지어낸 글 걸러내기
 
