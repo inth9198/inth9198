@@ -53,7 +53,7 @@ LLM 결과는 실물 문서로 만든 정답지에 대 보고 숫자로 확인�
 | 분야 | 스택 |
 |---|---|
 | **AI · LLM** | ![Dify](https://img.shields.io/badge/Dify_Workflow·Plugin-1C64F2?style=flat-square) ![On-prem LLM](https://img.shields.io/badge/On--prem_LLM-615CED?style=flat-square) ![Vision LLM](https://img.shields.io/badge/Vision_LLM_OCR-0F766E?style=flat-square) ![RAG](https://img.shields.io/badge/RAG_BM25·RRF·Reranker-7C3AED?style=flat-square) ![Claude Code](https://img.shields.io/badge/Claude_Code-D97757?style=flat-square&logo=anthropic&logoColor=white) |
-| **Backend** | ![Java](https://img.shields.io/badge/Java_21-007396?style=flat-square&logo=openjdk&logoColor=white) ![Spring Boot](https://img.shields.io/badge/Spring_Boot_3.5-6DB33F?style=flat-square&logo=springboot&logoColor=white) ![WebFlux](https://img.shields.io/badge/WebFlux-6DB33F?style=flat-square&logo=spring&logoColor=white) ![MyBatis](https://img.shields.io/badge/MyBatis-B91C1C?style=flat-square) ![PostgreSQL](https://img.shields.io/badge/PostgreSQL_17-4169E1?style=flat-square&logo=postgresql&logoColor=white) ![Flyway](https://img.shields.io/badge/Flyway-CC0200?style=flat-square&logo=flyway&logoColor=white) ![MinIO](https://img.shields.io/badge/MinIO-C72E49?style=flat-square&logo=minio&logoColor=white) ![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white) |
+| **Backend** | ![Java](https://img.shields.io/badge/Java_21-007396?style=flat-square&logo=openjdk&logoColor=white) ![Spring Boot](https://img.shields.io/badge/Spring_Boot_4.1-6DB33F?style=flat-square&logo=springboot&logoColor=white) ![WebFlux](https://img.shields.io/badge/WebFlux-6DB33F?style=flat-square&logo=spring&logoColor=white) ![MyBatis](https://img.shields.io/badge/MyBatis-B91C1C?style=flat-square) ![PostgreSQL](https://img.shields.io/badge/PostgreSQL_17-4169E1?style=flat-square&logo=postgresql&logoColor=white) ![Flyway](https://img.shields.io/badge/Flyway-CC0200?style=flat-square&logo=flyway&logoColor=white) ![MinIO](https://img.shields.io/badge/MinIO-C72E49?style=flat-square&logo=minio&logoColor=white) ![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white) |
 | **Frontend** | ![React](https://img.shields.io/badge/React_18-20232A?style=flat-square&logo=react&logoColor=61DAFB) ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white) ![Vite](https://img.shields.io/badge/Vite-646CFF?style=flat-square&logo=vite&logoColor=white) ![TanStack Query](https://img.shields.io/badge/TanStack_Query-FF4154?style=flat-square&logo=reactquery&logoColor=white) ![Zustand](https://img.shields.io/badge/Zustand-443E38?style=flat-square) ![Storybook](https://img.shields.io/badge/Storybook-FF4785?style=flat-square&logo=storybook&logoColor=white) ![Playwright](https://img.shields.io/badge/Playwright_E2E-2EAD33?style=flat-square) |
 | **Infra · Ops** | ![AWS](https://img.shields.io/badge/AWS-232F3E?style=flat-square&logo=amazonwebservices&logoColor=white) ![Docker](https://img.shields.io/badge/Docker_Compose-2496ED?style=flat-square&logo=docker&logoColor=white) ![Nginx](https://img.shields.io/badge/Nginx-009639?style=flat-square&logo=nginx&logoColor=white) ![Gitea](https://img.shields.io/badge/Gitea_Actions-609926?style=flat-square&logo=gitea&logoColor=white) ![Vault](https://img.shields.io/badge/Vault_Transit-FFEC6E?style=flat-square&logo=vault&logoColor=black) ![OpenTelemetry](https://img.shields.io/badge/OpenTelemetry-425CC7?style=flat-square&logo=opentelemetry&logoColor=white) ![Prometheus](https://img.shields.io/badge/Prometheus-E6522C?style=flat-square&logo=prometheus&logoColor=white) ![OpenSearch](https://img.shields.io/badge/OpenSearch-005EB8?style=flat-square&logo=opensearch&logoColor=white) ![k6](https://img.shields.io/badge/k6-7D64FF?style=flat-square&logo=k6&logoColor=white) ![Patroni](https://img.shields.io/badge/Patroni·etcd-334155?style=flat-square) |
 
@@ -145,6 +145,36 @@ LLM 결과는 실물 문서로 만든 정답지에 대 보고 숫자로 확인�
 - 서비스 간 메시지 서명·본문 암호화(키는 망별 KMS). 로그로 전 구간 서명을 확인한 뒤 무중단 강제 전환, 내부 호출에는 요청 단위 서명으로 바꿔치기·재전송 차단
 - 서버 하드닝 스크립트(점검·적용·되돌리기)를 Ubuntu 22.04·24.04·Rocky 8 시나리오 46/46으로 검증
 
+### 10. 관제를 폐쇄망 운영으로, 감시는 인증서와 오픈소스까지
+
+<sub>OpenTelemetry Collector · Tempo · VictoriaMetrics · VictoriaLogs · 인증서 수명 관리 · 취약점 알림</sub>
+
+- **운영 이관** AWS 관제 화면 코드는 그대로 두고 수집·저장 쪽만 폐쇄망에 맞춘 허브를 운영망에 올려 서버 14대를 연결. 반입 전에 같은 명령을 AWS 에서 먼저 돌려 확인(허브 시험 61/61, 화면 114/114). 방화벽 개통 확인 도구와 서버 신호가 끊기면 사내 문자로 알리는 중계도 같이 넣음
+- **APM** 수집 허브에 OpenTelemetry Collector·Tempo 를 붙이고 추적 화면을 첫 화면으로 바꿈. 추적에 외부 API 키가 쿼리 문자열째 저장되던 것을 찾아 운영 반입판은 저장 전에 지우고 AWS 는 조회 응답에서 가림
+- **인증서** 포트 몇 개만 보던 감시를 인증서 목록 기준으로 바꾸고 체인 검증·serial·인증서 파일·CRL 만료까지 확인. 기준은 NIST SP 1800-16 과 CA/B Forum 의 수명 단축 일정(2027-03 부터 최대 100일). 운영 서버와 같은 OS·Python·OpenSSL 판에서 실물 인증서로 19/19, Python 3.6 서버에서도 같은 판정
+- **오픈소스 취약점 알림** 서버마다 실제 설치된 판을 1시간마다 올리고 하루 두 번 공식 보안 권고와 대조해 Slack 으로 알림. 판 범위 비교 오탐을 걷어낸 첫날 다른 배포가 nginx 를 지원 종료 판으로 되돌려 놓은 회귀를 잡음. Node.js·nginx 보안 릴리스는 발표 다음 날 AWS 서버에 반영
+- **화면 추가** 메뉴별 이용 현황 탭. 세 서비스의 로그인 이력을 한 곳에 모은 관리 탭과 지금 접속 중인 세션(DB 활성 세션 수와 일치 확인)
+- **장애** 설정을 다시 읽히려고 보낸 `docker kill -s HUP` 이 컨테이너를 수동 정지 상태로 표시해 다음 날 아침 자동 기동 때 Prometheus·blackbox 만 뜨지 않음. 원인을 찾아 `docker exec … kill -HUP 1` 로 바꿈
+
+### 11. API 자동 차단: 오탐부터 줄이고 권한 확인으로 옮기기
+
+<sub>API 남용 탐지 · OWASP API Security Top 10 (BOLA) · 실호출 시험</sub>
+
+- **처음** 다섯 개 서비스에 요청 감시를 넣음. 파라미터 변조와 1분 안 서로 다른 조회 60건은 차단하고 반출 상한 초과·식별자 연속 변경·번호 연속 증가·값 분포 이탈·허용 밖 필드는 관제 보안 탭에 알림. 차단을 푸는 관리자 화면까지
+- **문제** 정상 사용자가 막힘. 브라우저로 재 보니 업무비서 화면을 열고 실행·중지를 네 번 하는 36초 동안 1분 창에 요청이 46\~49개 쌓임
+- **조사** 유사 구현, 2025\~2026 공격 패턴, 국내 금융권 사고와 규정을 두 번에 걸쳐 조사(출처 130여 개). 변조 1\~10건으로 사람을 막는 표준이나 운영사는 찾지 못했고 상용 제품 13종도 요청 단건 거부가 기본값
+- **바꾼 기준** 변조는 그 요청만 거부하고 1시간에 5건이 쌓이면 차단. 연속 조회는 120건. 차단은 10분 → 1시간 → 24시간으로 늘어나는 만료형이고 짧은 차단은 다시 로그인하면 풀림
+- **그다음** 큰 유출 사례 10건이 모두 문법상 정상인 요청이었음을 확인하고 무게를 변조 카운터에서 객체 단위 권한 확인(BOLA)으로 옮김. 남의 건을 조회하는 요청을 실호출로 찔러 보며 서버 쪽 소유 확인을 보강, 서명키·위조 토큰 시험 23/23
+
+### 12. 외부 접점 전수 점검: 자산 목록은 이미지에서 읽고 고위험은 고친 뒤 취합
+
+<sub>오픈소스 자산 목록 · OSV · CISA KEV · Spring Boot 4.1 · 증적 자동화</sub>
+
+- 운영 반입 이미지에서 실제 판을 직접 읽어 SW·오픈소스 자산 목록 작성, OSV·CISA KEV 로 대조
+- 고위험으로 나온 의존성은 적어 내는 데서 멈추지 않고 고침. 저장소 5곳의 라이브러리와 베이스 이미지(Alpine·UBI9)를 올리고 백엔드를 Spring Boot 4.1(Framework 7)로 판올림. 배포 전후 응답 비교에서 새 실패 0
+- API 체크리스트 20항목마다 코드 발췌와 실측을 붙인 증적 문서 작성. 코드에서 뽑은 라우트와 API 목록, 인터넷 노출 경로를 자동 대조해 차이 0. 증적이 없는 문장은 '증적 없음'으로 그대로 드러냄
+- 점검하면서 같이 보강한 것: 관리 기능 권한을 화면이 아닌 서버에서 판정, nginx 에서 앱 로그까지 이어지는 요청 번호, 로그인·2차 인증 실패 감사 로그, 호출자별 서비스 간 토큰, 저장소 6곳 비밀값 스캔(gitleaks)
+
 <br/>
 
 ## AI와 일하는 방식 · Claude Code
@@ -152,6 +182,7 @@ LLM 결과는 실물 문서로 만든 정답지에 대 보고 숫자로 확인�
 - **팀 개발 하네스** 훅·스킬·서브에이전트로 구성. 클라우드 컨트롤플레인 직접 호출 차단, 인프라 변경 뒤 문서화 누락 차단, 실행 증거로만 통과시키는 리뷰어 에이전트를 작성 에이전트와 분리
 - **최소권한** Claude 전용 IAM 사용자(조회 + 제한된 쓰기), 쓰기 호출은 확인 훅을 거침
 - **보안 게이트 에이전트** 2025\~2026 금융권 실제 침해 사례와 공개 보안 리뷰 기법으로 위협 8축·점검 10항목 설계. 이 게이트로 실제 결함 2건을 찾아 수정, 자기검증 32/32
+- **구조·보안 점검 에이전트** ATAM·STRIDE·NIST SP 800-204/207·OWASP ASVS 5.0 등 1차 자료 51건을 기준으로 설계. 근거(file:line, 실측 명령 출력)가 붙은 보고서만 내고 소스는 고치지 않음
 - **LLM용 지식 구조화** 업무방법서 70건을 YAML 사실칸·XML 절·색인·JSONL 구조로 바꿔 스킬로 등록. 본문 해시 70/70 보존, 소형 모델 실무 질문 5/5 정답
 - **컨벤션과 교훈** 팀 컨벤션 스킬(화면 엔진·화면 이관·실모드 E2E·백엔드/프론트엔드) 최초 작성, 재발 방지 교훈 270여 건 운영
 
@@ -251,6 +282,7 @@ LLM 결과는 실물 문서로 만든 정답지에 대 보고 숫자로 확인�
 - 비용·용량: EventBridge Scheduler 업무시간 자동 기동/정지 (주 168h → 75h), DLM 일일 스냅샷, 빌드 서버 디스크 92% → 55%, 이후 Nexus Docker GC로 89% → 47%
 - 취약점 진단 대응: 진단 스크립트를 서버마다 한 줄로 돌리는 수집 실행기(결과에 비밀값 미포함), 항목별 판정표, 하드닝 스크립트(점검·적용·되돌리기)
 - 그룹 클라우드 보안 체크리스트 95항목 실측 대조와 감사 제출자료 준비, SonarQube 보안 룰 (KISA 보안약점 대응·개인정보 식별자 커스텀 룰)
+- 상용 공동인증서 모듈 대체 엔진: Bouncy Castle 로 CMS 서명·KISA 인증서 체인·CRL·본인확인(VID)을 검증하고 브라우저 안에서 NPKI 개인키를 풀어(SEED·PBES1·PBES2, 새 의존성 없음) 서명. 기존 모듈과 결과를 나란히 남기는 비교 모드로 스위치 뒤에 둠 (백엔드 시험 97·프론트 13)
 
 </details>
 
